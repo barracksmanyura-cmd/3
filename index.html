@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Precious Jennifer 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#fff5f8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:650px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    animation:pop .5s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.95);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.hidden{display:none;}
+.fade{animation:fade .5s ease;}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h1{color:#ff4f87;}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    margin:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.primary{background:#ff4f87;color:white;}
+.secondary{background:#eee;}
+
+#musicBtn{
+    position:fixed;
+    top:15px;
+    right:15px;
+}
+
+#notif{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff4f87;
+    color:white;
+    padding:10px 15px;
+    border-radius:12px;
+    display:none;
+}
+
+/* CHAT */
+#chatBox{
+    background:#f5f5f5;
+    padding:12px;
+    border-radius:15px;
+    height:230px;
+    text-align:left;
+    position:relative;
+}
+
+#typing{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    font-size:13px;
+    color:#777;
+    display:none;
+}
+
+/* VOICE NOTE */
+.voice-note{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#dcf8c6;
+    padding:10px;
+    border-radius:18px;
+    width:fit-content;
+    margin-top:10px;
+}
+
+.voice-note button{
+    background:#25d366;
+    color:white;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+}
+
+.wave span{
+    display:inline-block;
+    width:3px;
+    height:10px;
+    background:#128c7e;
+    margin:0 1px;
+    animation:wave 1s infinite;
+}
+
+@keyframes wave{
+    0%,100%{transform:scaleY(.4);}
+    50%{transform:scaleY(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="stray_kids_romantic.mp3" type="audio/mp3">
+</audio>
+
+<button id="musicBtn" class="secondary" onclick="toggleMusic()">🎵 Play</button>
+
+<div id="notif">📩 New message</div>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1" class="fade">
+<h1>💌 For Precious Jennifer</h1>
+<p>A small experiment 😌</p>
+<button class="primary" onclick="next(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden fade">
+<h1>🕵️ Mission</h1>
+<p>Talk. Meet. Smile.</p>
+<button class="primary" onclick="next(3)">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden fade">
+<h1>📊 Analysis</h1>
+<p id="load">0%</p>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="hidden fade">
+<h1>🤔 Question</h1>
+<p>Hang out sometime?</p>
+<button class="primary" onclick="go5()">Yes</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="hidden fade">
+
+<h1>📅 Pick Date</h1>
+
+<input type="date" id="date">
+
+<h2>🕒 Time</h2>
+<p id="clock"></p>
+
+<p>Would your parents be okay with a friendly hangout? 🙏</p>
+
+<button class="primary" onclick="send()">Send</button>
+
+</div>
+
+<!-- PAGE 6 CHAT -->
+<div id="page6" class="hidden fade">
+
+<h1>💬 Chat</h1>
+
+<div id="chatBox">
+<div id="messages"></div>
+
+<div id="typing">Jennifer is typing<span id="dots">.</span></div>
+
+<!-- VOICE NOTE -->
+<div class="voice-note">
+<button onclick="voice()">▶</button>
+<div class="wave">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+</div>
+
+<audio id="voiceAudio">
+<source src="voice_note.mp3">
+</audio>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function next(p){
+for(let i=1;i<=6;i++){
+let e=document.getElementById("page"+i);
+if(e) e.classList.add("hidden");
+}
+document.getElementById("page"+p).classList.remove("hidden");
+}
+
+/* fake loading */
+let l=0;
+function load(){
+let t=setInterval(()=>{
+l+=10;
+document.getElementById("load").innerText=l+"%";
+if(l>=100){
+clearInterval(t);
+setTimeout(()=>{
+document.getElementById("page3").innerHTML=`
+<h1>✔ Approved</h1>
+<button class="primary" onclick="next(4)">Continue</button>
+`;
+},500);
+}
+},200);
+}
+load();
+
+function go5(){
+next(5);
+setInterval(()=>{
+let d=new Date();
+document.getElementById("clock").innerText=d.toLocaleTimeString();
+},1000);
+}
+
+function send(){
+let d=document.getElementById("date").value;
+if(!d){alert("Pick date");return;}
+
+window.open("https://instagram.com/direct/inbox/","_blank");
+
+setTimeout(()=>chat(),1000);
+}
+
+function chat(){
+next(6);
+
+document.getElementById("notif").style.display="block";
+setTimeout(()=>document.getElementById("notif").style.display="none",2000);
+
+setTimeout(()=>messages.innerHTML+="✔ Seen<br>",1500);
+
+setTimeout(()=>{
+document.getElementById("typing").style.display="block";
+dotsAnim();
+},3000);
+
+setTimeout(()=>{
+document.getElementById("typing").style.display="none";
+messages.innerHTML+=`
+<p>Hey 😊</p>
+<p>Let me think...</p>
+<p><b>That sounds nice 💖</b></p>
+`;
+},7000);
+}
+
+function dotsAnim(){
+let d=document.getElementById("dots");
+let i=0;
+setInterval(()=>{i++;d.innerText=".".repeat(i%3+1);},500);
+}
+
+/* MUSIC */
+function toggleMusic(){
+let m=document.getElementById("music");
+m.play();
+}
+
+/* VOICE */
+function voice(){
+let a=document.getElementById("voiceAudio");
+a.play();
+}
+
+</script>
+
+</body>
+            </html>
